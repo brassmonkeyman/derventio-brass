@@ -114,8 +114,8 @@
       empty.hidden = items.length > 0;
       empty.textContent = "";
       if (items.length === 0) {
-        if (isPast) {
-          empty.appendChild(document.createTextNode("No events"));
+        if (isPast || empty.getAttribute("data-empty")) {
+          empty.appendChild(document.createTextNode(empty.getAttribute("data-empty") || "No events"));
         } else {
           empty.appendChild(document.createTextNode("No concert dates in the diary - please check back later, or why not "));
           var link = el("a", null, "join our mailing list");

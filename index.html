@@ -42,77 +42,26 @@
 
 <main id="main">
 
-  <section class="hero" aria-labelledby="hero-title">
-    <div class="hero-bg" aria-hidden="true"></div>
-    <div class="wrap hero-grid">
-      <div class="hero-copy reveal">
-        <h1 id="hero-title">Derventio <em>Brass</em></h1>
-        <p class="lede">Derventio Brass is a brass ensemble, based in Derby, England and formed in 1993. It consists of talented amateur musicians from many varied backgrounds.</p>
-        <div class="hero-actions">
-          <a class="btn btn-primary" href="concerts.html">Concert Dates</a>
-          <a class="btn btn-ghost" href="contact.html#subscribe">Sign Up To Our Mailing List</a>
-        </div>
-      </div>
-      <aside class="next-card reveal" id="next-card" aria-live="polite">
-        <p class="eyebrow">Events</p>
-        <div id="next-body"><p class="muted">Loading&hellip;</p></div>
-      </aside>
-    </div>
-  </section>
-
-  <section class="section" aria-labelledby="intro-title">
+  <section class="section home-section" aria-label="Derventio Brass">
     <div class="wrap">
+      <h1 class="sr-only">Derventio Brass</h1>
       <figure class="home-photo reveal">
-        <img src="images/DSC07538-2-scaled.jpg" alt="Derventio Brass at their 25th anniversary concert, 2019" width="1024" height="556">
+        <img src="images/DSC07538-2-scaled.jpg" alt="Derventio Brass" width="1024" height="556">
       </figure>
-    </div>
-    <div class="wrap split">
-      <div class="reveal">
-        <h2 id="intro-title">About Derventio Brass</h2>
-      </div>
-      <div class="prose reveal">
-        <p>This web site gives information about the ensemble, their music and concert dates.</p>
-        <p>Derventio Brass are happy to perform at formal concerts or for less formal occasions and are able to prepare varied programmes from our wide repertoire to suit the event. We are also available to collaborate with other musical groups wanting to put on a concert. Please contact us if you are interested.</p>
-        <p>If you would like to be notified of forthcoming Derventio Brass concerts, you can subscribe to our mailing list.</p>
-        <p><a class="text-link" href="about.html">About Us &rarr;</a></p>
+      <div class="prose prose-wide home-text reveal">
+        <p>Derventio Brass is a brass ensemble, based in Derby, England and formed in 1993. It consists of talented amateur musicians from many varied backgrounds.</p>
+        <p>This web site gives information <a href="about.html">about the ensemble</a>, <a href="repertoire.html">their music</a> and <a href="concerts.html">concert dates</a>.</p>
+        <p>Derventio Brass are happy to perform at formal concerts or for less formal occasions and are able to prepare varied programmes from our wide repertoire to suit the event. We are also available to collaborate with other musical groups wanting to put on a concert. Please <a href="contact.html">contact us</a> if you are interested.</p>
+        <p>If you would like to be notified of forthcoming Derventio Brass concerts, you can <a href="http://eepurl.com/dtOpo5" target="_blank" rel="noopener">subscribe to our mailing list</a>.</p>
       </div>
     </div>
   </section>
 
-  <section class="section section-dark" aria-labelledby="home-concerts-title">
+  <section class="section section-dark events-section" aria-labelledby="events-title">
     <div class="wrap">
-      <div class="section-head reveal">
-        <div>
-          <h2 id="home-concerts-title">Concert Dates</h2>
-        </div>
-        <a class="btn btn-ghost" href="concerts.html">Concert Dates</a>
-      </div>
+      <h2 id="events-title" class="reveal">Events</h2>
       <ol class="concert-list" id="concert-list" aria-live="polite"></ol>
-      <p class="empty" id="concert-empty" hidden></p>
-    </div>
-  </section>
-
-  <section class="section" aria-labelledby="home-photos-title">
-    <div class="wrap">
-      <div class="section-head reveal">
-        <div>
-          <h2 id="home-photos-title">Photos</h2>
-        </div>
-        <a class="btn btn-ghost btn-ghost-dark" href="photos.html">Photos</a>
-      </div>
-      <div class="gallery" id="gallery-grid" data-limit="6"></div>
-    </div>
-  </section>
-
-  <section class="section section-ink cta-band" aria-labelledby="book-title">
-    <div class="wrap cta-inner">
-      <div class="reveal">
-        <h2 id="book-title">Contact Us</h2>
-        <p>Derventio Brass are happy to perform at formal concerts or for less formal occasions and are able to prepare varied programmes from our wide repertoire to suit the event. We are also available to collaborate with other musical groups wanting to put on a concert. Please contact us if you are interested.</p>
-      </div>
-      <div class="cta-actions reveal">
-        <a class="btn btn-primary" href="contact.html">Contact Us</a>
-      </div>
+      <p class="empty" id="concert-empty" data-empty="No events" hidden></p>
     </div>
   </section>
 

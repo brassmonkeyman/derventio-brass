@@ -71,6 +71,19 @@ npx serve .
 - Phone 01332 841956 (David & Penny Blackwell), info@derventiobrass.co.uk
 - Mailing list: the existing Mailchimp sign-up, http://eepurl.com/dtOpo5
 
+## Previews (Cloudflare Pages)
+
+Every branch and pull request gets its own preview link from Cloudflare Pages, so changes can be checked before
+they are merged. Merging to `main` publishes the GitHub Pages copy (`.github/workflows/deploy.yml`).
+
+One-time setup, in the Cloudflare dashboard:
+
+1. Workers & Pages, Create, Pages, Connect to Git, and choose `brassmonkeyman/derventio-brass`.
+2. Production branch: `main`. Framework preset: None. Build command: leave empty. Build output directory: `/`.
+3. Save and deploy. Cloudflare then comments on each pull request with its preview link.
+4. To make previews private, add a Cloudflare Access policy to the `*.derventio-brass.pages.dev` preview domain
+   (Zero Trust, Access, Applications). Without it, preview links are public to anyone who has the address.
+
 ## Hosting
 
 Any static host works. Upload the whole folder.

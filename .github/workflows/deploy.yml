@@ -1,0 +1,54 @@
+name: Deploy
+
+# The site is plain HTML, CSS and JavaScript, so there is nothing to build.
+# This copies the site files and publishes them to GitHub Pages.
+#
+# - Runs automatically when a pull request is merged into main (a push to main).
+# - Can also be run by hand from the Actions tab ("Run workflow").
+#
+# Every pull request also gets a Netlify deploy preview (see netlify.toml).
+
+on:
+  push:
+    branches: [main]
+    paths-ignore:
+      - "README.md"
+      - ".github/pull_request_template.md"
+  workflow_dispatch:
+
+# Never run two deployments at once.
+concurrency:
+  group: deploy
+  cancel-in-progress: false
+
+permissions:
+  contents: read
+
+jobs:
+  deploy-pages:
+    name: Publish to GitHub Pages
+    runs-on: ubuntu-latest
+    permissions:
+      pages: write
+      id-token: write
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - name: Check out the source
+        uses: actions/checkout@v4
+
+      - name: Collect the site files
+        run: |
+          mkdir _site
+          cp *.html _site/
+          cp -r css js data images _site/
+
+      - name: Package the site
+        uses: actions/upload-pages-artifact@v3
+        with:
+          path: _site/
+
+      - name: Publish to GitHub Pages
+        id: deployment
+        uses: actions/deploy-pages@v4

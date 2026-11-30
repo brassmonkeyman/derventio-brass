@@ -1,0 +1,4 @@
+# Netlify serves this folder as it is: there is no build step.
+# Every pull request gets a deploy preview.
+[build]
+  publish = "."

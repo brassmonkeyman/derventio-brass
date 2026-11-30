@@ -1,0 +1,2 @@
+# Shell scripts must keep Unix line endings so they run on Cloudflare and GitHub (Linux).
+*.sh text eol=lf

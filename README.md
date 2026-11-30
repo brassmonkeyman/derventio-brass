@@ -79,11 +79,18 @@ they are merged. Merging to `main` publishes the GitHub Pages copy (`.github/wor
 One-time setup, in the Cloudflare dashboard:
 
 1. Workers & Pages, Create, Pages, Connect to Git, and choose `brassmonkeyman/derventio-brass`.
-2. Production branch: `main`. Framework preset: None. Build command: leave empty. Build output directory: `/`.
+2. Production branch: `main`. Framework preset: None. Build command: `sh scripts/build.sh`. Build output directory: `public`.
+   The script copies only the site files into `public/`, so files such as this README and `.github/` are not
+   published. To change settings on an existing project: Workers & Pages, `derventio-brass`, Settings, Builds.
 3. Save and deploy. Cloudflare then comments on each pull request with its preview link.
 4. To make previews private, add a Cloudflare Access policy to the `*.derventio-brass.pages.dev` preview domain
    (Zero Trust, Access, Applications). Without it, preview links are public to anyone who has the address.
 
+## Building the site folder
+
+`sh scripts/build.sh` collects the site files into `public/` (ignored by git). Cloudflare Pages and the GitHub Pages
+workflow both run it, so they publish the same files.
+
 ## Hosting
 
-Any static host works. Upload the whole folder.
+Any static host works. Run the build script and upload the contents of `public/`.

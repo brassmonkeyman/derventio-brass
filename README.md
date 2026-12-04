@@ -68,7 +68,7 @@ npx serve .
 
 ## Contact and mailing list
 
-- Phone 01332 841956 (David & Penny Blackwell), info@derventiobrass.co.uk
+- General enquiries: David & Penny Blackwell, info@derventiobrass.co.uk (no phone number is published)
 - Mailing list: the existing Mailchimp sign-up, http://eepurl.com/dtOpo5
 
 ## Previews (Cloudflare Pages)

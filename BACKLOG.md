@@ -58,7 +58,7 @@ Not started. This changes the live site, so it needs your go-ahead at each step.
 
 - **Roster:** the Players page lists 13 people. The old site's menu also linked pages for Mark Needham, Trevor Lax and Penny Blackwell. Who is current?
 - **Spelling:** the new site uses Gabrieli and Prokofiev (the old site had Gabrielli and Prokoviev). Keep the corrections?
-- **Contact:** are David and Penny Blackwell still the right contacts, and is 01332 841956 still right?
+- **Contact:** are David and Penny Blackwell still the right contacts? (The phone number was removed from the site in December 2026.)
 - **Twitter:** the old site links to Twitter; the account may now be on X. Check the link still works, and whether to add other social accounts.
 - **Photos:** the newest is from 2019. Are there more recent ones, and is everyone in them happy for them to appear?
 - **Player pages:** the old site also has bio pages for Mark Needham, Trevor Lax and Penny Blackwell, who are not on the current Players list. They are not on the new site. Add them if they are still in the band.

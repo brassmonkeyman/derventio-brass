@@ -1,0 +1,142 @@
+# Events admin for the Derventio Brass website (Sveltia CMS).
+# Open /admin/ on the site, choose "Sign in with Token" and paste a GitHub
+# fine-grained personal access token for brassmonkeyman/derventio-brass
+# with "Contents: Read and write" permission. See README.md.
+#
+# Saving commits straight to main, which republishes the site
+# (GitHub Pages and Cloudflare Pages) within a couple of minutes.
+
+backend:
+  name: github
+  repo: brassmonkeyman/derventio-brass
+  branch: main
+  # Sign in with a GitHub access token. (Signing in with a GitHub button would need
+  # a separate login service; see README.md if more people need access later.)
+  auth_methods: [token]
+  commit_messages:
+    update: "Update {{collection}} via the events admin"
+    uploadMedia: "Upload {{path}} via the events admin"
+    deleteMedia: "Delete {{path}} via the events admin"
+
+media_folder: images/events
+public_folder: /images/events
+
+# Shrink large photos (for example straight from a phone) before they are saved.
+media_libraries:
+  default:
+    config:
+      transformations:
+        raster_image:
+          format: webp
+          quality: 82
+          width: 1600
+          height: 1600
+
+collections:
+  - name: events
+    label: Events
+    icon: event
+    files:
+      - name: events
+        label: Concerts and events
+        file: data/events.json
+        format: json
+        fields:
+          - name: events
+            label: Events
+            label_singular: event
+            widget: list
+            root: true
+            add_to_top: true
+            collapsed: true
+            summary: "{{fields.start | date('ddd D MMM YYYY, HH:mm')}} – {{fields.title}}"
+            thumbnail: image
+            hint: >-
+              Each event appears on the home page, the Concert Dates page and its own page.
+              Events disappear from the site automatically the day after they take place;
+              you can delete old ones here whenever you like.
+            fields:
+              - name: title
+                label: Title
+                widget: string
+                hint: For example "Spring Concert".
+
+              - name: start
+                label: Date and start time
+                widget: datetime
+                type: datetime-local
+                format: YYYY-MM-DDTHH:mm
+
+              - name: image
+                label: Picture
+                widget: image
+                required: false
+                hint: A poster or photo. Large photos are shrunk automatically. Landscape pictures look best.
+
+              - name: image_alt
+                label: Picture description
+                widget: string
+                required: false
+                hint: A few words describing the picture, for people who cannot see it, e.g. "Derventio Brass playing in Derby Cathedral".
+
+              - name: summary
+                label: Short summary
+                widget: string
+                required: false
+                maxlength: 200
+                hint: One sentence shown in lists. If left blank, the start of the description is used.
+
+              - name: description
+                label: Description
+                widget: text
+                hint: The full details for the event page. Leave a blank line between paragraphs. Web addresses become links.
+
+              - name: venue
+                label: Venue
+                widget: string
+                hint: For example "Derby Cathedral".
+
+              - name: address
+                label: Venue address
+                widget: text
+                required: false
+                hint: Street, town and postcode. Used for the map link.
+
+              - name: price
+                label: Ticket price
+                widget: string
+                required: false
+                hint: For example "£12, concessions £10, under-16s free" or "Free, retiring collection".
+
+              - name: tickets
+                label: How to get tickets
+                widget: object
+                required: false
+                collapsed: false
+                hint: Fill in any combination of these. Leave them all blank if no tickets are needed.
+                fields:
+                  - name: phone
+                    label: Phone number
+                    widget: string
+                    required: false
+                  - name: email
+                    label: Email address
+                    widget: string
+                    type: email
+                    required: false
+                  - name: url
+                    label: Website for tickets
+                    widget: string
+                    type: url
+                    required: false
+                    hint: The full address, starting https://
+                  - name: url_label
+                    label: Button text for the website
+                    widget: string
+                    required: false
+                    hint: Defaults to "Buy tickets online".
+                  - name: notes
+                    label: Other ticket information
+                    widget: string
+                    required: false
+                    hint: For example "Also available on the door".

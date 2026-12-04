@@ -69,7 +69,9 @@ npx serve .
 ## Contact and mailing list
 
 - General enquiries: David & Penny Blackwell, info@derventiobrass.co.uk (no phone number is published)
-- Mailing list: the existing Mailchimp sign-up, http://eepurl.com/dtOpo5
+- Mailing list: the sign-up form on the Contact page (`contact.html#subscribe`) posts to the Mailchimp list
+  `u=3c7ea6f52993fed75c2980ccf`, `id=9d6a104432`, the same list the old site used. Other "subscribe" links point to that form.
+  (The old `eepurl.com/dtOpo5` short link goes to a Mailchimp list that no longer exists, so do not use it.)
 
 ## Previews (Cloudflare Pages)
 

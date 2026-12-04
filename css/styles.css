@@ -280,6 +280,19 @@ em { font-style: italic; }
 .subscribe-list { margin: 0 0 24px; padding-left: 1.2em; }
 .subscribe .btn { background: var(--charcoal); color: #fff; box-shadow: none; }
 .subscribe .btn:hover { background: #222; }
+.subscribe-form { display: grid; gap: 10px; }
+.subscribe-form .field { font-weight: 700; font-size: 0.95rem; }
+.subscribe-form input[type="email"] {
+  font: inherit; width: 100%; padding: 12px 14px; border-radius: var(--radius-sm);
+  border: 1px solid rgba(255, 255, 255, 0.4); background: #fff; color: var(--charcoal);
+}
+.subscribe-form input[type="email"]:focus { outline: 3px solid var(--accent-light); outline-offset: 2px; }
+.subscribe-form fieldset { border: 0; padding: 0; margin: 8px 0 12px; display: grid; gap: 8px; }
+.subscribe-form legend { padding: 0; margin-bottom: 8px; color: rgba(255, 255, 255, 0.92); }
+.subscribe-form .check { display: flex; gap: 10px; align-items: center; cursor: pointer; }
+.subscribe-form .check input { width: 18px; height: 18px; accent-color: var(--accent); }
+.subscribe-form .hp { position: absolute; left: -5000px; }
+.subscribe-form .small { font-size: 0.85rem; margin: 4px 0 0; opacity: 0.85; }
 
 /* ---------- Call-to-action band ---------- */
 .cta-inner { display: grid; grid-template-columns: 1.5fr auto; gap: 32px; align-items: center; }
@@ -451,6 +464,7 @@ main { counter-reset: sec; }
 .subscribe { background: var(--charcoal); border-radius: 0; box-shadow: 12px 12px 0 var(--accent); }
 .subscribe .btn { background: var(--accent); }
 .subscribe .btn:hover { background: var(--accent-dark); }
+.section-ink .subscribe h3 { color: #fff; } /* was charcoal on charcoal, so the heading was invisible */
 
 .cta-band .btn-primary { background: var(--charcoal); box-shadow: none; }
 .cta-band .btn-primary:hover { background: var(--accent); }

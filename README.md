@@ -6,7 +6,8 @@ Plain HTML, CSS and JavaScript: no WordPress, database or build step.
 ## Pages
 
 `index.html` (Home), `about.html`, `players.html`, `conductor.html`, `concerts.html`, `repertoire.html`,
-`photos.html`, `links.html`, `contact.html`.
+`photos.html`, `links.html`, `contact.html`, the player pages (`player-*.html`), and `event.html`, which shows one
+event in full (`event.html?id=2027-03-14-spring-concert`). The events admin is at `admin/`.
 
 All wording comes from the existing derventiobrass.co.uk site. The logo (`images/logo.png`), header photo
 (`images/header.jpg`) and gallery photos were copied from it, and the cream, charcoal and slate colours follow it.
@@ -17,36 +18,77 @@ The accent colour is antique brass (`--accent` at the top of `css/styles.css`).
 | Path | What it is |
 | --- | --- |
 | `css/styles.css` | All styling. Colours and fonts are CSS variables at the top |
-| `js/main.js` | Concert diary, countdown, repertoire filter, photo lightbox, mobile menu |
-| `data/concerts.json` | **The concert diary.** Add a concert here and it appears automatically |
+| `js/main.js` | Event lists and event pages, repertoire filter, photo lightbox, mobile menu |
+| `data/events.json` | **The concert diary.** Edited through the events admin (`/admin/`) |
+| `admin/` | The events admin (Sveltia CMS): `index.html` loads it, `config.yml` defines the event form |
+| `images/events/` | Pictures uploaded through the events admin |
 | `data/photos.json` | **The photo gallery.** Add photos here |
 | `images/` | Logo, header photo and gallery photos |
 
-## Adding a concert
+## Adding a concert or event
 
-Add an object to the array in `data/concerts.json`:
+Use the events admin: open `/admin/` on the site (for example
+`https://brassmonkeyman.github.io/derventio-brass/admin/`), sign in, open **Concerts and events**, click
+**Add event**, fill in the form and click **Save**. The site updates within a couple of minutes.
+
+Each event has a title, date and start time, an optional picture (with a short description of it), an optional
+one-line summary, a description, the venue and its address, the ticket price, and any combination of a phone number,
+email address and website for tickets, plus a note such as "Also available on the door".
+
+- The home page shows the next three events; the Concert Dates page lists them all, in date order.
+- Each event has its own page with the picture, the full description, a map link, an "Add to calendar" button,
+  the ticket details and event data for Google.
+- **Events disappear automatically** once their day is over, from the lists and from their page. Old events stay
+  in `data/events.json` until someone deletes them in the admin, which does no harm.
+- With no events, the site shows the old site's wording: "No events" and "No concert dates in the diary".
+
+### Signing in to the events admin
+
+The admin saves straight to this GitHub repository, so it needs a GitHub access token with permission to change it.
+One-time setup:
+
+1. On GitHub: your picture, **Settings**, **Developer settings**, **Personal access tokens**, **Fine-grained tokens**,
+   **Generate new token**.
+2. Name it "Derventio Brass events admin", set an expiry (for example one year), choose **Only select repositories**
+   and pick `brassmonkeyman/derventio-brass`.
+3. Under **Repository permissions**, set **Contents** to **Read and write**. Leave everything else as it is.
+4. Generate the token and copy it.
+5. Open `/admin/`, click **Sign In Using Access Token** and paste the token. The browser remembers it, so you only do
+   this once per browser.
+
+Anyone else who should add events needs their own GitHub account with write access to the repository and their own
+token. If several non-technical people need to sign in, a "Sign in with GitHub" button can be added later with a small
+free Cloudflare Worker (Sveltia CMS Authenticator).
+
+### Editing the file by hand
+
+`data/events.json` is a plain list, so it can also be edited directly:
 
 ```json
 [
   {
-    "date": "2027-03-14",
-    "time": "19:30",
     "title": "Spring Concert",
+    "start": "2027-03-14T19:30",
+    "image": "/images/events/spring-concert.webp",
+    "image_alt": "Derventio Brass playing in Derby Cathedral",
+    "summary": "Our annual spring concert.",
+    "description": "First paragraph.\n\nSecond paragraph.",
     "venue": "Derby Cathedral",
-    "town": "Derby",
-    "tag": "Concert",
-    "notes": "Programme includes Pictures at an Exhibition.",
-    "link": "https://example.com/tickets",
-    "linkText": "Tickets"
+    "address": "18-19 Iron Gate\nDerby\nDE1 3GP",
+    "price": "£12, concessions £10, under-16s free",
+    "tickets": {
+      "phone": "01332 000000",
+      "email": "tickets@example.com",
+      "url": "https://example.com/tickets",
+      "url_label": "Buy tickets online",
+      "notes": "Also available on the door"
+    }
   }
 ]
 ```
 
-- `date` (required) is `YYYY-MM-DD`. `time` is 24-hour and defaults to 19:30.
-- `title`, `venue`, `town`, `tag`, `notes`, `link` and `linkText` are optional.
-- Concerts move to the **Past** tab automatically once their date has passed.
-- The home page shows the next concert with a live countdown, and lists upcoming concerts.
-- With no concerts, the site shows the old site's wording: "No events" and "No concert dates in the diary".
+Only `title`, `start` and `venue` are needed; everything else is optional. `start` is `YYYY-MM-DDTHH:MM`
+(24-hour, UK time).
 
 ## Adding photos
 

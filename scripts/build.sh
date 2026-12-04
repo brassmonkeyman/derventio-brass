@@ -8,7 +8,7 @@ set -e
 rm -rf public
 mkdir public
 cp ./*.html public/
-cp -r css js data images public/
+cp -r css js data images admin public/
 
 echo "Built the site into public/:"
 ls public

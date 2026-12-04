@@ -8,7 +8,7 @@
 - [ ] About Us
 - [ ] Players
 - [ ] Conductor
-- [ ] Concert Dates (`data/concerts.json`)
+- [ ] Concert Dates and event pages (`data/events.json`, `event.html`, `admin/`)
 - [ ] Repertoire
 - [ ] Photos (`data/photos.json`)
 - [ ] Links

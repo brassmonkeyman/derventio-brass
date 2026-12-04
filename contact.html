@@ -63,12 +63,19 @@
       </div>
       <div class="subscribe reveal" id="subscribe">
         <h3>Sign Up To Our Mailing List</h3>
-        <p>I would like to subscribe to the following:</p>
-        <ul class="subscribe-list">
-          <li>Details of future concerts</li>
-          <li>Derventio Brass News</li>
-        </ul>
-        <a class="btn btn-primary btn-block" href="http://eepurl.com/dtOpo5" target="_blank" rel="noopener">Subscribe</a>
+        <form class="subscribe-form" action="https://derventiobrass.us5.list-manage.com/subscribe/post?u=3c7ea6f52993fed75c2980ccf&amp;id=9d6a104432" method="post" target="_blank">
+          <label class="field" for="mce-EMAIL">Email Address <span aria-hidden="true">*</span></label>
+          <input type="email" name="EMAIL" id="mce-EMAIL" autocomplete="email" required>
+          <fieldset>
+            <legend>I would like to subscribe to the following:</legend>
+            <label class="check"><input type="checkbox" name="group[21873][1]" value="1"> Details of future concerts</label>
+            <label class="check"><input type="checkbox" name="group[21873][2]" value="2"> Derventio Brass News</label>
+          </fieldset>
+          <!-- Mailchimp's spam trap: real visitors never see or fill this in -->
+          <div class="hp" aria-hidden="true"><input type="text" name="b_3c7ea6f52993fed75c2980ccf_9d6a104432" tabindex="-1" value=""></div>
+          <button class="btn btn-primary btn-block" type="submit">Subscribe</button>
+          <p class="small">Mailchimp opens in a new tab to confirm your sign-up.</p>
+        </form>
       </div>
     </div>
   </section>

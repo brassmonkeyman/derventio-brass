@@ -485,8 +485,11 @@
   /* ---------- mark the current page in the menu ---------- */
   function markCurrentPage() {
     var file = location.pathname.split("/").pop() || "index.html";
+    if (file.indexOf(".") === -1) file += ".html"; // Cloudflare Pages serves /players for players.html
+    var here = file;
+    if (file === "event.html") here = "concerts.html"; // an event page sits under Concert Dates
+    if (/^player-/.test(file)) here = "players.html"; // a player's page sits under Players
     document.querySelectorAll("#site-nav a").forEach(function (a) {
-      var here = file === "event.html" ? "concerts.html" : file; // an event page sits under Concert Dates
       if (a.getAttribute("href") === here) a.setAttribute("aria-current", "page");
     });
   }

@@ -317,6 +317,12 @@ em { font-style: italic; }
   .reveal { opacity: 1; transform: none; }
 }
 
+/* Desktop: header banner a third deeper (84px to 112px), logo scaled to match */
+@media (min-width: 961px) {
+  .header-inner { min-height: 112px; }
+  .brand img { height: 82px; }
+}
+
 /* ---------- Responsive ---------- */
 @media (max-width: 960px) {
   .hero-grid, .split, .conductor, .contact-grid, .cta-inner { grid-template-columns: 1fr; }

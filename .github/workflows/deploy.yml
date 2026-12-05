@@ -67,15 +67,19 @@ jobs:
 
   # Uploads the site to the 123Reg hosting over FTP (encrypted, FTPS).
   #
-  # While the old WordPress site is still live, this only uploads into a separate
-  # folder (public_html/new-site/), so the new site can be checked at
-  # https://derventiobrass.co.uk/new-site/ without touching WordPress.
+  # Several sites share public_html on this hosting, so the folder is never guessed:
+  # it comes from the FTP_SERVER_DIR variable, for example
+  #   public_html/derventiobrass.co.uk/new-site/
+  # (the derventiobrass.co.uk folder, as shown in cPanel > Domains, plus new-site/).
+  # While the old WordPress site is still live, the folder must end in /new-site/,
+  # so the new site can be checked at https://derventiobrass.co.uk/new-site/ without
+  # touching WordPress or any other site.
   #
   # Settings (GitHub: Settings > Secrets and variables > Actions):
   #   Secrets:   FTP_SERVER, FTP_USERNAME, FTP_PASSWORD   (from the 123Reg control panel)
-  #   Variables: FTP_SERVER_DIR  (optional, default "public_html/new-site/")
+  #   Variables: FTP_SERVER_DIR  (required, see above)
   #              FTP_PROTOCOL    (optional, default "ftps"; set to "ftp" only if 123Reg refuses FTPS)
-  # Until the secrets exist this job is skipped, so deploys keep working.
+  # Until FTP_SERVER and FTP_SERVER_DIR are set this job is skipped, so deploys keep working.
   #
   # The uploader only ever removes files that it uploaded itself (it keeps a list in
   # .ftp-deploy-sync-state.json on the server); it never deletes anything else.
@@ -85,19 +89,23 @@ jobs:
     runs-on: ubuntu-latest
     env:
       FTP_SERVER: ${{ secrets.FTP_SERVER }}
-      SERVER_DIR: ${{ vars.FTP_SERVER_DIR || 'public_html/new-site/' }}
+      SERVER_DIR: ${{ vars.FTP_SERVER_DIR }}
     steps:
       - name: Check the 123Reg settings
         id: check
         run: |
-          if [ -z "$FTP_SERVER" ]; then
-            echo "::notice::123Reg upload skipped: the FTP_SERVER secret is not set yet."
+          if [ -z "$FTP_SERVER" ] || [ -z "$SERVER_DIR" ]; then
+            echo "::notice::123Reg upload skipped: the FTP_SERVER secret or the FTP_SERVER_DIR variable is not set yet."
             echo "ready=false" >> "$GITHUB_OUTPUT"
             exit 0
           fi
-          # Safety net while WordPress is live: only upload into the new-site folder.
+          # Safety net while WordPress is live: only upload into a new-site folder,
+          # and never into a path that climbs out of it with "..".
           # Changing this is the deliberate "go live" step.
           case "$SERVER_DIR" in
+            *..*)
+              echo "::error::FTP_SERVER_DIR '$SERVER_DIR' must not contain '..'."
+              exit 1 ;;
             */new-site/) ;;
             *)
               echo "::error::FTP_SERVER_DIR is '$SERVER_DIR'. Until going live it must end in /new-site/ so the old WordPress site is not overwritten."

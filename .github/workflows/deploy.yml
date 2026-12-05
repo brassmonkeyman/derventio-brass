@@ -1,7 +1,8 @@
-﻿name: Deploy
+name: Deploy
 
 # The site is plain HTML, CSS and JavaScript, so there is nothing to build.
-# This copies the site files and publishes them to GitHub Pages.
+# This copies the site files and publishes them to GitHub Pages and, once the
+# 123Reg login details are saved as secrets, uploads them to the 123Reg hosting.
 #
 # - Runs automatically when a pull request is merged into main (a push to main).
 # - Can also be run by hand from the Actions tab ("Run workflow").
@@ -63,3 +64,62 @@ jobs:
         uses: actions/deploy-pages@v4
         with:
           artifact_name: github-pages-${{ github.run_attempt }}
+
+  # Uploads the site to the 123Reg hosting over FTP (encrypted, FTPS).
+  #
+  # While the old WordPress site is still live, this only uploads into a separate
+  # folder (public_html/new-site/), so the new site can be checked at
+  # https://derventiobrass.co.uk/new-site/ without touching WordPress.
+  #
+  # Settings (GitHub: Settings > Secrets and variables > Actions):
+  #   Secrets:   FTP_SERVER, FTP_USERNAME, FTP_PASSWORD   (from the 123Reg control panel)
+  #   Variables: FTP_SERVER_DIR  (optional, default "public_html/new-site/")
+  #              FTP_PROTOCOL    (optional, default "ftps"; set to "ftp" only if 123Reg refuses FTPS)
+  # Until the secrets exist this job is skipped, so deploys keep working.
+  #
+  # The uploader only ever removes files that it uploaded itself (it keeps a list in
+  # .ftp-deploy-sync-state.json on the server); it never deletes anything else.
+  deploy-123reg:
+    name: Upload to 123Reg
+    needs: build
+    runs-on: ubuntu-latest
+    env:
+      FTP_SERVER: ${{ secrets.FTP_SERVER }}
+      SERVER_DIR: ${{ vars.FTP_SERVER_DIR || 'public_html/new-site/' }}
+    steps:
+      - name: Check the 123Reg settings
+        id: check
+        run: |
+          if [ -z "$FTP_SERVER" ]; then
+            echo "::notice::123Reg upload skipped: the FTP_SERVER secret is not set yet."
+            echo "ready=false" >> "$GITHUB_OUTPUT"
+            exit 0
+          fi
+          # Safety net while WordPress is live: only upload into the new-site folder.
+          # Changing this is the deliberate "go live" step.
+          case "$SERVER_DIR" in
+            */new-site/) ;;
+            *)
+              echo "::error::FTP_SERVER_DIR is '$SERVER_DIR'. Until going live it must end in /new-site/ so the old WordPress site is not overwritten."
+              exit 1 ;;
+          esac
+          echo "ready=true" >> "$GITHUB_OUTPUT"
+
+      - name: Check out the source
+        if: steps.check.outputs.ready == 'true'
+        uses: actions/checkout@v4
+
+      - name: Collect the site files
+        if: steps.check.outputs.ready == 'true'
+        run: sh scripts/build.sh
+
+      - name: Upload to 123Reg
+        if: steps.check.outputs.ready == 'true'
+        uses: SamKirkland/FTP-Deploy-Action@v4.4.0
+        with:
+          server: ${{ secrets.FTP_SERVER }}
+          username: ${{ secrets.FTP_USERNAME }}
+          password: ${{ secrets.FTP_PASSWORD }}
+          protocol: ${{ vars.FTP_PROTOCOL || 'ftps' }}
+          local-dir: ./public/
+          server-dir: ${{ env.SERVER_DIR }}

@@ -138,3 +138,23 @@ workflow both run it, so they publish the same files.
 ## Hosting
 
 Any static host works. Run the build script and upload the contents of `public/`.
+
+### 123Reg (derventiobrass.co.uk)
+
+The deploy workflow (`.github/workflows/deploy.yml`) also uploads the site to the 123Reg hosting over FTPS every time
+`main` changes, including saves from the events admin. While the old WordPress site is still live it only uploads
+into `public_html/new-site/`, so the new site appears at `https://derventiobrass.co.uk/new-site/` and WordPress is
+not touched. The workflow refuses any other folder until the go-live step changes that on purpose.
+
+One-time setup, on GitHub under **Settings**, **Secrets and variables**, **Actions**:
+
+| Name | Kind | Value |
+| --- | --- | --- |
+| `FTP_SERVER` | Secret | The FTP server from the 123Reg control panel (usually `ftp.derventiobrass.co.uk` or the domain itself) |
+| `FTP_USERNAME` | Secret | The FTP username |
+| `FTP_PASSWORD` | Secret | The FTP password |
+| `FTP_SERVER_DIR` | Variable (optional) | Defaults to `public_html/new-site/` |
+| `FTP_PROTOCOL` | Variable (optional) | Defaults to `ftps`; set to `ftp` only if the upload fails with an encryption error |
+
+In 123Reg the details are under **Control Panel**, **Manage** next to the hosting, then **Account** under
+**Settings**. Until `FTP_SERVER` is set, the 123Reg upload is skipped and the rest of the deploy carries on.

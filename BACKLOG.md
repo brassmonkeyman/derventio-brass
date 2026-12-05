@@ -46,14 +46,14 @@ for the site's main purpose: **raising the band's profile and advertising concer
 
 ## Going live on derventiobrass.co.uk
 
-Not started. This changes the live site, so it needs your go-ahead at each step.
+The site is uploaded to 123Reg (folder `/derventiobrass-new-site/`, previewed at https://new.derventiobrass.co.uk/).
+Going live changes the live site, so each step needs your go-ahead.
 
-1. Check where the domain's email is hosted before touching DNS, so email does not stop.
-2. Move the domain's DNS records to Cloudflare, or add a CNAME for the site to Cloudflare Pages.
-3. Add `www` and the bare domain, with one redirecting to the other.
-4. **Redirect the old WordPress addresses** (for example `/about-derventio-brass/`, `/concert-dates/`, `/players/`, `/conductor/`, `/repertoire/`, `/photos/`, `/contact-us/`, `/links/`) to the new pages, so search engines and existing links keep working.
-5. Add Cloudflare Access to preview links if they should be private.
-6. Switch off the old WordPress site only after the new one has run live for a while, and keep a backup.
+1. ~~Redirect the old WordPress addresses to the new pages~~ Done: `.htaccess` (also forces HTTPS and www). Test them on new.derventiobrass.co.uk first.
+2. In cPanel, **Domains**: note derventiobrass.co.uk's current Document Root (the WordPress folder), then change it to `derventiobrass-new-site`. This does not touch DNS, so email is unaffected.
+3. Check the home page, a few old WordPress addresses and the events admin on www.derventiobrass.co.uk.
+4. **Rollback**: set the Document Root back to the WordPress folder noted in step 2. WordPress is untouched until then.
+5. Switch off the old WordPress site only after the new one has run live for a while, and keep the backup.
 
 ## Questions to settle with the band
 

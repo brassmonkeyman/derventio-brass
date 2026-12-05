@@ -1,0 +1,55 @@
+# Apache settings for the 123Reg hosting (ignored by GitHub Pages and Cloudflare Pages).
+# Uploaded with the rest of the site by scripts/build.sh and the deploy workflow.
+
+DirectoryIndex index.html
+Options -Indexes
+
+<IfModule mod_rewrite.c>
+RewriteEngine On
+
+# Always use HTTPS. (X-Forwarded-Proto covers hosting that sits behind a proxy.)
+RewriteCond %{HTTPS} !=on
+RewriteCond %{HTTP:X-Forwarded-Proto} !https
+RewriteRule ^ https://%{HTTP_HOST}%{REQUEST_URI} [L,R=301]
+
+# Use www.derventiobrass.co.uk, as the old site did.
+RewriteCond %{HTTP_HOST} ^derventiobrass\.co\.uk$ [NC]
+RewriteRule ^ https://www.derventiobrass.co.uk%{REQUEST_URI} [L,R=301]
+
+# ---- Old WordPress addresses -> new pages, so old links and search results keep working ----
+# About
+RewriteRule ^about-derventio-brass/conductor/?$   https://%{HTTP_HOST}/conductor.html  [L,R=301]
+RewriteRule ^about-derventio-brass/repertoire/?$  https://%{HTTP_HOST}/repertoire.html [L,R=301]
+RewriteRule ^about-derventio-brass/?$             https://%{HTTP_HOST}/about.html      [L,R=301]
+RewriteRule ^conductor/?$                         https://%{HTTP_HOST}/conductor.html  [L,R=301]
+RewriteRule ^repertoire/?$                        https://%{HTTP_HOST}/repertoire.html [L,R=301]
+
+# Players
+RewriteRule ^players/cat-johnston(-trumpet)?/?$    https://%{HTTP_HOST}/player-cat-johnston.html    [L,R=301]
+RewriteRule ^players/judy-levitt/?$                https://%{HTTP_HOST}/player-judy-levitt.html     [L,R=301]
+RewriteRule ^players/mark-hargreaves/?$            https://%{HTTP_HOST}/player-mark-hargreaves.html [L,R=301]
+RewriteRule ^players/matt-lax/?$                   https://%{HTTP_HOST}/player-matt-lax.html        [L,R=301]
+RewriteRule ^players/neil-riddle/?$                https://%{HTTP_HOST}/player-neil-riddle.html     [L,R=301]
+RewriteRule ^players/steve-eyley(-trombone)?/?$    https://%{HTTP_HOST}/player-steve-eyley.html     [L,R=301]
+RewriteRule ^players/steve-levitt/?$               https://%{HTTP_HOST}/player-steve-levitt.html    [L,R=301]
+# Former players without a page on the new site (Mark Needham, Trevor Lax, Penny Blackwell) and the list itself
+RewriteRule ^players(/.*)?$                        https://%{HTTP_HOST}/players.html                [L,R=301]
+
+# Concerts and the old events plugin (events, venues, archives, categories, bookings)
+RewriteRule ^(concert-dates|concert-dates-old|concerts|events|locations|archives|category)(/.*)?$ https://%{HTTP_HOST}/concerts.html [L,R=301]
+
+# Photos, links, contact
+RewriteRule ^(gallery|photos)/?$                   https://%{HTTP_HOST}/photos.html  [L,R=301]
+RewriteRule ^links/?$                              https://%{HTTP_HOST}/links.html   [L,R=301]
+RewriteRule ^(contact-us|contact-thank-you)/?$     https://%{HTTP_HOST}/contact.html [L,R=301]
+
+# Other WordPress pages
+RewriteRule ^(author|feed|comments/feed)(/.*)?$    https://%{HTTP_HOST}/             [L,R=301]
+</IfModule>
+
+# Let new events show straight away rather than waiting for a browser cache to expire.
+<IfModule mod_headers.c>
+<FilesMatch "\.(json|html)$">
+Header set Cache-Control "no-cache"
+</FilesMatch>
+</IfModule>

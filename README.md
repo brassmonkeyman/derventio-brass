@@ -160,5 +160,8 @@ One-time setup, on GitHub under **Settings**, **Secrets and variables**, **Actio
 | `FTP_SERVER_DIR` | Variable (required) | A folder whose name ends in `new-site/` (see above). Folders are shown in cPanel under **Domains** (Document Root) |
 | `FTP_PROTOCOL` | Variable (optional) | Defaults to `ftps`; set to `ftp` only if the upload fails with an encryption error |
 
+`.htaccess` (copied by `scripts/build.sh`) forces HTTPS and www, and redirects the old WordPress addresses to the new
+pages. The go-live steps and rollback are in `BACKLOG.md`.
+
 In 123Reg the details are under **Control Panel**, **Manage** next to the hosting, then **Account** under
 **Settings**. Until `FTP_SERVER` and `FTP_SERVER_DIR` are set, the 123Reg upload is skipped and the rest of the deploy carries on.

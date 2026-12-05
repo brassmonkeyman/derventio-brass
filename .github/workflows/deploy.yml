@@ -71,9 +71,11 @@ jobs:
   # it comes from the FTP_SERVER_DIR variable, for example
   #   public_html/derventiobrass.co.uk/new-site/
   # (the derventiobrass.co.uk folder, as shown in cPanel > Domains, plus new-site/).
-  # While the old WordPress site is still live, the folder must end in /new-site/,
-  # so the new site can be checked at https://derventiobrass.co.uk/new-site/ without
-  # touching WordPress or any other site.
+  # While the old WordPress site is still live, the folder name must end in new-site/,
+  # so WordPress and the other sites are never overwritten. Either:
+  #   - a folder inside the domain's folder (test at https://derventiobrass.co.uk/new-site/), or
+  #   - a separate folder such as public_html/derventiobrass-new-site/, which can go live
+  #     later by pointing the domain's Document Root at it in cPanel (and back again).
   #
   # Settings (GitHub: Settings > Secrets and variables > Actions):
   #   Secrets:   FTP_SERVER, FTP_USERNAME, FTP_PASSWORD   (from the 123Reg control panel)
@@ -106,9 +108,9 @@ jobs:
             *..*)
               echo "::error::FTP_SERVER_DIR '$SERVER_DIR' must not contain '..'."
               exit 1 ;;
-            */new-site/) ;;
+            *new-site/) ;;
             *)
-              echo "::error::FTP_SERVER_DIR is '$SERVER_DIR'. Until going live it must end in /new-site/ so the old WordPress site is not overwritten."
+              echo "::error::FTP_SERVER_DIR is '$SERVER_DIR'. Until going live it must end in new-site/ so the old WordPress site is not overwritten."
               exit 1 ;;
           esac
           echo "ready=true" >> "$GITHUB_OUTPUT"

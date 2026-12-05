@@ -1,1 +1,20 @@
-[]
+[
+  {
+    "title": "Christmas Doncert",
+    "start": "2126-12-18T19:30",
+    "image": "/images/events/933594678_1659537149199225_2205088853203799258_n.webp",
+    "image_alt": "concert poster",
+    "summary": "",
+    "description": "Christmas concert with Friday voices - now sold out",
+    "venue": "St Mary's Church, Tutbury",
+    "address": "",
+    "price": "£13 (under 16s FREE)",
+    "tickets": {
+      "phone": "",
+      "email": "",
+      "url": "htps://fridayvoices.com",
+      "url_label": "",
+      "notes": "Now sold out"
+    }
+  }
+]

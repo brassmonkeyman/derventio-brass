@@ -535,8 +535,9 @@ main { counter-reset: sec; }
 .event-hero h1 { max-width: 20ch; }
 .event-where { font-family: var(--display); font-style: italic; font-size: clamp(1.2rem, 2vw, 1.5rem); color: var(--slate); margin: 0; }
 .event-layout { display: grid; grid-template-columns: minmax(0, 1.6fr) minmax(280px, 1fr); gap: clamp(32px, 5vw, 72px); align-items: start; }
-.event-image { margin: 0 0 36px; box-shadow: 12px 12px 0 var(--accent); background: var(--grey-200); }
-.event-image img { display: block; width: 100%; height: auto; max-height: 640px; object-fit: cover; }
+.event-image { margin: 0 0 36px; width: fit-content; max-width: 100%; box-shadow: 12px 12px 0 var(--accent); background: var(--grey-200); }
+/* Show the whole image at its original aspect ratio: no cropping or stretching. Tall posters are capped to the screen height and the frame shrinks to fit. */
+.event-image img { display: block; width: auto; max-width: 100%; height: auto; max-height: 85vh; }
 .event-description { font-size: 1.06rem; }
 .event-description p:first-child::first-letter { font-family: var(--display); float: left; font-size: 3.6rem; line-height: 0.85; padding: 6px 10px 0 0; color: var(--accent); }
 .event-back { display: inline-block; margin-top: 28px; }

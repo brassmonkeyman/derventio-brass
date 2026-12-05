@@ -138,3 +138,27 @@ workflow both run it, so they publish the same files.
 ## Hosting
 
 Any static host works. Run the build script and upload the contents of `public/`.
+
+### 123Reg (derventiobrass.co.uk)
+
+The deploy workflow (`.github/workflows/deploy.yml`) also uploads the site to the 123Reg hosting over FTPS every time
+`main` changes, including saves from the events admin. Several sites share `public_html` on this hosting, so the
+upload folder is never guessed: it comes from the `FTP_SERVER_DIR` variable. While the old WordPress site is still
+live, the folder name must end in `new-site/`, so WordPress and the other sites are not touched. Either use a folder
+inside the domain's folder (for example `public_html/derventiobrass.co.uk/new-site/`, viewable at
+`https://derventiobrass.co.uk/new-site/`), or a separate folder such as `public_html/derventiobrass-new-site/`, which
+can go live later by pointing the domain's Document Root at it in cPanel, and be switched back just as easily. The
+workflow refuses any other folder until the go-live step changes that on purpose.
+
+One-time setup, on GitHub under **Settings**, **Secrets and variables**, **Actions**:
+
+| Name | Kind | Value |
+| --- | --- | --- |
+| `FTP_SERVER` | Secret | The FTP server from the 123Reg control panel (usually `ftp.derventiobrass.co.uk` or the domain itself) |
+| `FTP_USERNAME` | Secret | The FTP username |
+| `FTP_PASSWORD` | Secret | The FTP password |
+| `FTP_SERVER_DIR` | Variable (required) | A folder whose name ends in `new-site/` (see above). Folders are shown in cPanel under **Domains** (Document Root) |
+| `FTP_PROTOCOL` | Variable (optional) | Defaults to `ftps`; set to `ftp` only if the upload fails with an encryption error |
+
+In 123Reg the details are under **Control Panel**, **Manage** next to the hosting, then **Account** under
+**Settings**. Until `FTP_SERVER` and `FTP_SERVER_DIR` are set, the 123Reg upload is skipped and the rest of the deploy carries on.

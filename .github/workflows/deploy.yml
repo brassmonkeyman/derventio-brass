@@ -25,8 +25,31 @@ permissions:
   contents: read
 
 jobs:
+  # Building and publishing are two separate jobs on purpose. When they were one
+  # job, the publish step sometimes ran a split second after the upload and
+  # GitHub could not find the package yet ("No artifacts named github-pages"),
+  # so the deploy failed. The pause between jobs gives GitHub time to register it.
+  build:
+    name: Package the site
+    runs-on: ubuntu-latest
+    steps:
+      - name: Check out the source
+        uses: actions/checkout@v4
+
+      - name: Collect the site files
+        run: sh scripts/build.sh
+
+      # The name includes the attempt number so that "Re-run all jobs" does not
+      # leave two packages with the same name, which also makes the deploy fail.
+      - name: Package the site
+        uses: actions/upload-pages-artifact@v3
+        with:
+          path: public/
+          name: github-pages-${{ github.run_attempt }}
+
   deploy-pages:
     name: Publish to GitHub Pages
+    needs: build
     runs-on: ubuntu-latest
     permissions:
       pages: write
@@ -35,17 +58,8 @@ jobs:
       name: github-pages
       url: ${{ steps.deployment.outputs.page_url }}
     steps:
-      - name: Check out the source
-        uses: actions/checkout@v4
-
-      - name: Collect the site files
-        run: sh scripts/build.sh
-
-      - name: Package the site
-        uses: actions/upload-pages-artifact@v3
-        with:
-          path: public/
-
       - name: Publish to GitHub Pages
         id: deployment
         uses: actions/deploy-pages@v4
+        with:
+          artifact_name: github-pages-${{ github.run_attempt }}

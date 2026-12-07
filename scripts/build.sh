@@ -7,7 +7,7 @@ set -e
 
 rm -rf public
 mkdir public
-cp ./*.html .htaccess public/
+cp ./*.html favicon.ico .htaccess public/
 cp -r css js data images admin public/
 
 echo "Built the site into public/:"
